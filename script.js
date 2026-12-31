@@ -166,14 +166,36 @@ function spawnPhotos() {
 
     img.addEventListener("click", (e) => {
       e.stopPropagation();
-      img.classList.remove("plopping");
-      void img.offsetWidth;
-      img.classList.add("plopping");
 
-      clearTimeout(img._plopTimer);
-      img._plopTimer = setTimeout(() => {
-        img.classList.remove("plopping");
-      }, 1060);
+      const baseOpacity = parseFloat(
+        getComputedStyle(img).getPropertyValue("--opacity") || "0.5"
+      );
+
+      if (img._plopAnim) {
+        img._plopAnim.cancel();
+      }
+
+      img.style.zIndex = "20";
+      img.style.boxShadow = "0 18px 40px rgba(92, 34, 58, 0.32)";
+
+      img._plopAnim = img.animate(
+        [
+          { opacity: baseOpacity, transform: "scale(1)", filter: "brightness(1)" },
+          { opacity: 1, transform: "scale(1.26)", filter: "brightness(1.06)", offset: 0.25 },
+          { opacity: 1, transform: "scale(0.92)", filter: "brightness(1.03)", offset: 0.5 },
+          { opacity: 0.96, transform: "scale(1.07)", filter: "brightness(1.01)", offset: 0.72 },
+          { opacity: baseOpacity, transform: "scale(1)", filter: "brightness(1)" }
+        ],
+        {
+          duration: 1050,
+          easing: "cubic-bezier(0.22, 1.4, 0.36, 1)"
+        }
+      );
+
+      img._plopAnim.onfinish = () => {
+        img.style.zIndex = "";
+        img.style.boxShadow = "";
+      };
     });
 
     layer.appendChild(img);
@@ -240,7 +262,7 @@ function loadTrack(index, autoplay = false) {
   if (cover) {
     cover.src = track.cover;
     cover.onerror = () => {
-      cover.src = "images/photobooth.jpg";
+      cover.src = "photobooth.jpg";
     };
   }
   if (title) title.textContent = track.title;
@@ -249,7 +271,7 @@ function loadTrack(index, autoplay = false) {
   if (currentTimeEl) currentTimeEl.textContent = "0:00";
   if (durationTimeEl) durationTimeEl.textContent = "0:00";
 
-  audio.src = track.src;
+  audio.src = encodeURI(track.src);
   syncVolumeUI(lastVolume);
 
   if (autoplay) {
@@ -305,6 +327,7 @@ function initMiniPlayer() {
   prevBtn?.addEventListener("click", () => loadTrack(trackIndex - 1, isPlaying));
   nextBtn?.addEventListener("click", () => loadTrack(getNextTrackIndex(1), isPlaying));
   audio.addEventListener("ended", () => loadTrack(getNextTrackIndex(1), true));
+  audio.addEventListener("error", () => setPlayingState(false));
 
   shuffleBtn?.addEventListener("click", () => {
     shuffleEnabled = !shuffleEnabled;
@@ -397,38 +420,3 @@ document.addEventListener("DOMContentLoaded", () => {
   initMiniPlayer();
   renderLetter(LETTER);
 });
-
-    img.addEventListener("click", (e) => {
-      e.stopPropagation();
-
-      const baseOpacity = parseFloat(
-        getComputedStyle(img).getPropertyValue("--opacity") || "0.5"
-      );
-
-      if (img._plopAnim) {
-        img._plopAnim.cancel();
-      }
-
-      img.style.zIndex = "20";
-      img.style.boxShadow = "0 18px 40px rgba(92, 34, 58, 0.32)";
-
-      img._plopAnim = img.animate(
-        [
-          { opacity: baseOpacity, transform: "scale(1)", filter: "brightness(1)" },
-          { opacity: 1, transform: "scale(1.26)", filter: "brightness(1.06)", offset: 0.25 },
-          { opacity: 1, transform: "scale(0.92)", filter: "brightness(1.03)", offset: 0.5 },
-          { opacity: 0.96, transform: "scale(1.07)", filter: "brightness(1.01)", offset: 0.72 },
-          { opacity: baseOpacity, transform: "scale(1)", filter: "brightness(1)" }
-        ],
-        {
-          duration: 1050,
-          easing: "cubic-bezier(0.22, 1.4, 0.36, 1)"
-        }
-      );
-
-      img._plopAnim.onfinish = () => {
-        img.style.zIndex = "";
-        img.style.boxShadow = "";
-      };
-    });
-
