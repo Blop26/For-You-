@@ -10,44 +10,44 @@ const LETTER = {
 };
 
 const FALLING_PHOTOS = [
-  "images/prom.jpg",
-  "images/photobooth.jpg",
-  "images/opus.jpg",
-  "images/mirror.jpg",
-  "images/drinks.jpg",
-  "images/christmas.jpg"
+  "prom.jpg",
+  "photobooth.jpg",
+  "opus.jpg",
+  "mirror.jpg",
+  "drinks.jpg",
+  "christmas.jpg"
 ];
 
 const PLAYLIST = [
   {
     title: "Landslide",
     artist: "Fleetwood Mac",
-    cover: "images/landslide.jpg",
-    src: "music/Landslide (2018 Remaster).mp3"
+    cover: "landslide.jpg",
+    src: "Landslide (2018 Remaster).mp3"
   },
   {
     title: "Knocks Me Off My Feet",
     artist: "Stevie Wonder",
-    cover: "images/knocks.jpg",
-    src: "music/Stevie Wonder - Knocks Me Off My Feet.mp3"
+    cover: "knocks.jpg",
+    src: "Stevie Wonder - Knocks Me Off My Feet.mp3"
   },
   {
     title: "Milkyway",
     artist: "The Ridleys",
-    cover: "images/milkyway.jpg",
-    src: "music/Milkyway - The Ridleys (Official Lyric Video).mp3"
+    cover: "milkyway.jpg",
+    src: "Milkyway - The Ridleys (Official Lyric Video).mp3"
   },
   {
     title: "A Million Little Things",
     artist: "Clara & Dayag",
-    cover: "images/million.jpg",
-    src: "music/A Million Little Things.mp3"
+    cover: "million.jpg",
+    src: "A Million Little Things.mp3"
   },
   {
     title: "Fade Into You",
     artist: "Mazzy Star",
-    cover: "images/Fade.jpg",
-    src: "music/Mazzy Star - Fade Into You (Lyrics).mp3"
+    cover: "Fade.jpg",
+    src: "Mazzy Star - Fade Into You (Lyrics).mp3"
   }
 ];
 
