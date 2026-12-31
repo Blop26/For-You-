@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You :)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="progress-track" id="progressTrack">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
+  <div class="photos-layer" id="photosLayer" aria-hidden="true"></div>
+
+  <!-- Envelope View -->
+  <main class="envelope-stage" id="envelopeStage">
+    <button class="envelope-btn" id="openEnvelopeBtn" type="button" aria-label="Open the letter">
+      <div class="envelope-flap"></div>
+      <div class="envelope-pocket"></div>
+      <div class="wax-seal">♥</div>
+    </button>
+  </main>
+
+  <!-- Letter View -->
+  <section class="letter-stage" id="letterStage" aria-live="polite">
+    <article class="letter-card">
+      <div class="letter-eyebrow">My Lovie</div>
+      <h1 class="letter-title" id="letterTitle"></h1>
+      <div class="letter-date" id="letterDate"></div>
+      <div class="scroll-cue" id="scrollCue">Scroll to reveal more :) ↓</div>
+
+      <div class="letter-body" id="letterBody"></div>
+
+      <div class="letter-signoff">
+        <div class="signoff-label" id="signoffLabel">Only Yours,</div>
+        <div class="signoff-name" id="signoffName">Dayag</div>
+      </div>
+
+      <div class="letter-actions">
+        <button class="btn btn-secondary" id="closeEnvelopeBtn" type="button">Fold</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- Compact Lock-Screen Spotify Mini Player -->
+  <aside class="mini-player" id="miniPlayer" aria-label="Music player">
+    <div class="player-main">
+      <button class="player-collapse-btn" id="togglePlayerBtn" type="button" aria-label="Minimize player">▾</button>
+
+      <div class="player-cover-wrap">
+        <img class="cover-art" id="coverArt" src="images/landslide.jpg" alt="Album cover" />
+      </div>
+
+      <div class="track-meta">
+        <div class="track-title" id="trackTitle">Landslide</div>
+        <div class="track-artist" id="trackArtist">Fleetwood Mac</div>
+      </div>
+
+      <div class="player-deck">
+        <div class="device-row">
+          <span class="device-label"><span class="device-dot">●</span> Speaker</span>
+          <span class="device-pill">Media out...</span>
+        </div>
+
+        <div class="scrubber-wrap">
+          <input class="scrubber" id="seekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek track" />
+          <div class="time-row">
+            <span id="currentTime">0:00</span>
+            <span id="durationTime">0:00</span>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <button class="ctrl-btn" id="shuffleBtn" type="button" aria-label="Shuffle">⇄</button>
+          <button class="ctrl-btn" id="prevTrackBtn" type="button" aria-label="Previous track">⏮</button>
+          <button class="ctrl-btn play-btn" id="playPauseBtn" type="button" aria-label="Play music">▶</button>
+          <button class="ctrl-btn" id="nextTrackBtn" type="button" aria-label="Next track">⏭</button>
+          <button class="ctrl-btn liked" id="likeBtn" type="button" aria-label="Saved">✓</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="volume-rail" aria-label="Volume control">
+      <button class="vol-icon-btn" id="muteBtn" type="button" aria-label="Mute volume">🔊</button>
+      <div class="vol-slider-box">
+        <input
+          class="volume-slider"
+          id="volumeSlider"
+          type="range"
+          min="0"
+          max="100"
+          value="80"
+          step="1"
+          aria-label="Volume"
+        />
+      </div>
+      <span class="vol-readout" id="volumeReadout">80%</span>
+    </div>
+
+    <audio id="audioPlayer" preload="metadata"></audio>
+  </aside>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
